@@ -3,7 +3,7 @@ name = "kokoro-fastapi"
 version = "0.3.0"
 description = "FastAPI TTS Service"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 dependencies = [
     # Core dependencies
     "fastapi==0.115.6",
@@ -40,22 +40,11 @@ dependencies = [
     "phonemizer-fork>=3.3.2",
     "av>=14.2.0",
     "text2num>=2.5.1",
-]
-
-[project.optional-dependencies]
-gpu = ["torch==2.8.0+cu129"]
-rocm = [
-    "torch==2.8.0+rocm6.4",
-    "pytorch-triton-rocm>=3.2.0",
-]
-cpu = ["torch==2.8.0"]
-test = [
-    "pytest==8.3.5",
-    "pytest-cov==6.0.0",
-    "httpx==0.26.0",
-    "pytest-asyncio==0.25.3",
-    "tomli>=2.0.1",
-    "jinja2>=3.1.6",
+    "torch==2.9.1",
+    "pytorch-triton-rocm==3.5.1",
+    "rocm==7.10.0",
+    "rocm-sdk-core==7.10.0",
+    "rocm-sdk-libraries-gfx1151==7.10.0",
 ]
 
 [tool.uv]
@@ -67,31 +56,19 @@ conflicts = [
     ],
 ]
 
-
 [tool.uv.sources]
-torch = [
-    { index = "pytorch-cpu", extra = "cpu" },
-    { index = "pytorch-cuda", extra = "gpu" },
-    { index = "pytorch-rocm", extra = "rocm" },
-]
-pytorch-triton-rocm = [
-    { index = "pytorch-rocm", extra = "rocm" },
-]
-
-[[tool.uv.index]]
-name = "pytorch-cpu"
-url = "https://download.pytorch.org/whl/cpu"
-explicit = true
-
-[[tool.uv.index]]
-name = "pytorch-cuda"
-url = "https://download.pytorch.org/whl/cu129"
-explicit = true
+torch = { index = "pytorch-rocm", marker = "sys_platform == 'linux'" }
+torchaudio = { index = "pytorch-rocm", marker = "sys_platform == 'linux'" }
+pytorch-triton-rocm = { index = "pytorch-rocm" }
+rocm = { index = "pytorch-rocm" }
+rocm-sdk-core = { index = "pytorch-rocm" }
+rocm-sdk-libraries-gfx1151 = { index = "pytorch-rocm" }
 
 [[tool.uv.index]]
 name = "pytorch-rocm"
-url = "https://download.pytorch.org/whl/rocm6.4"
+url = "https://repo.amd.com/rocm/whl/gfx1151/"
 explicit = true
+
 
 [build-system]
 requires = ["setuptools>=61.0"]

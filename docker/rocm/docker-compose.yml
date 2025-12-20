@@ -1,5 +1,6 @@
 services:
   kokoro-tts:
+      #image: kokoro-fastapi-rocm:latest
       image: kprinssu/kokoro-fastapi:rocm
       devices:
         - /dev/dri
@@ -11,9 +12,10 @@ services:
       group_add:
       # NOTE: These groups are the group ids for: video, input, and render
       # Numbers can be found via running: getent group $GROUP_NAME | cut -d: -f3
-        - 44
-        - 993
-        - 996
+        - video
+        - render
+        - 992
+        # - input   
       restart: 'always'
       volumes:
         - ./kokoro-tts/config:/root/.config/miopen

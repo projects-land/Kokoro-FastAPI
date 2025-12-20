@@ -89,8 +89,11 @@ target "rocm" {
     inherits = ["_rocm_base"]
     platforms = ["linux/amd64"]
     tags = [
-        "${REGISTRY}/${OWNER}/${REPO}-rocm:${VERSION}",
-        "${REGISTRY}/${OWNER}/${REPO}-rocm:latest"
+#        "${REGISTRY}/${OWNER}/${REPO}-rocm:${VERSION}",
+#        "${REGISTRY}/${OWNER}/${REPO}-rocm:latest"
+
+        "${REPO}-rocm:${VERSION}",
+        "${REPO}-rocm:latest"
     ]
 }
 
