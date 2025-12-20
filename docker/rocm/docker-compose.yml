@@ -25,6 +25,7 @@ services:
       environment:
         - USE_GPU=true
         - TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1
+        - API_LOG_LEVEL=DEBUG
         # IMPORTANT: ROCm's MIOpen libray will be slow if it has to figure out the optimal kernel shapes for each model
         # See documentation on performancing tuning: https://github.com/ROCm/MIOpen/blob/develop/docs/conceptual/tuningdb.rst
         # The volumes above cache the MIOpen shape files and user database for subsequent runs

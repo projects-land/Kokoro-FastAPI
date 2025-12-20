@@ -84,6 +84,43 @@ target "gpu-arm64" {
     ]
 }
 
+# Individual platform targets for debugging/testing
+target "cpu-amd64" {
+    inherits = ["_cpu_base"]
+    platforms = ["linux/amd64"]
+    tags = [
+        "${REGISTRY}/${OWNER}/${REPO}-cpu:${VERSION}-amd64",
+        "${REGISTRY}/${OWNER}/${REPO}-cpu:latest-amd64"
+    ]
+}
+
+target "cpu-arm64" {
+    inherits = ["_cpu_base"]
+    platforms = ["linux/arm64"]
+    tags = [
+        "${REGISTRY}/${OWNER}/${REPO}-cpu:${VERSION}-arm64",
+        "${REGISTRY}/${OWNER}/${REPO}-cpu:latest-arm64"
+    ]
+}
+
+target "gpu-amd64" {
+    inherits = ["_gpu_base"]
+    platforms = ["linux/amd64"]
+    tags = [
+        "${REGISTRY}/${OWNER}/${REPO}-gpu:${VERSION}-amd64",
+        "${REGISTRY}/${OWNER}/${REPO}-gpu:latest-amd64"
+    ]
+}
+
+target "gpu-arm64" {
+    inherits = ["_gpu_base"]
+    platforms = ["linux/arm64"]
+    tags = [
+        "${REGISTRY}/${OWNER}/${REPO}-gpu:${VERSION}-arm64",
+        "${REGISTRY}/${OWNER}/${REPO}-gpu:latest-arm64"
+    ]
+}
+
 # AMD ROCm target with multi-platform support
 target "rocm" {
     inherits = ["_rocm_base"]
@@ -139,4 +176,21 @@ target "rocm-dev" {
 
 group "dev" {
     targets = ["cpu-dev", "gpu-dev", "rocm-dev"]
+}
+
+# Build groups for different use cases
+group "cpu-all" {
+    targets = ["cpu", "cpu-amd64", "cpu-arm64"]
+}
+
+group "gpu-all" {
+    targets = ["gpu", "gpu-amd64", "gpu-arm64"]
+}
+
+group "all" {
+    targets = ["cpu", "gpu"]
+}
+
+group "individual-platforms" {
+    targets = ["cpu-amd64", "cpu-arm64", "gpu-amd64", "gpu-arm64"]
 }
