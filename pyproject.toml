@@ -40,15 +40,29 @@ dependencies = [
     "phonemizer-fork>=3.3.2",
     "av>=14.2.0",
     "text2num>=2.5.1",
+]
+
+[project.optional-dependencies]
+gpu = ["torch==2.8.0+cu129"]
+cpu = ["torch==2.8.0"]
+rocm1151 = [
     "torch==2.9.1",
     "pytorch-triton-rocm==3.5.1",
     "rocm==7.10.0",
     "rocm-sdk-core==7.10.0",
     "rocm-sdk-libraries-gfx1151==7.10.0",
 ]
+test = [
+    "pytest==8.3.5",
+    "pytest-cov==6.0.0",
+    "httpx==0.26.0",
+    "pytest-asyncio==0.25.3",
+    "tomli>=2.0.1",
+    "jinja2>=3.1.6",
+]
 
 [tool.uv]
-conflicts = [[{ extra = "cpu" }, { extra = "gpu" }, { extra = "rocm" }]]
+conflicts = [[{ extra = "cpu" }, { extra = "gpu" }, { extra = "rocm1151" }]]
 required-environments = [
     "sys_platform == 'linux' and platform_machine == 'aarch64'"
 ]
@@ -57,18 +71,31 @@ override-dependencies = [
 ]
 
 [tool.uv.sources]
-torch = { index = "pytorch-rocm", marker = "sys_platform == 'linux'" }
-torchaudio = { index = "pytorch-rocm", marker = "sys_platform == 'linux'" }
-pytorch-triton-rocm = { index = "pytorch-rocm" }
-rocm = { index = "pytorch-rocm" }
-rocm-sdk-core = { index = "pytorch-rocm" }
-rocm-sdk-libraries-gfx1151 = { index = "pytorch-rocm" }
+torch = [
+    { index = "pytorch-cpu", extra = "cpu" },
+    { index = "pytorch-cuda", extra = "gpu" },
+    { index = "pytorch-rocm1151", extra = "rocm1151" }
+]
+#torchaudio = { index = "pytorch-rocm", marker = "sys_platform == 'linux'" }
+pytorch-triton-rocm = { index = "pytorch-rocm1151" }
+rocm = { index = "pytorch-rocm1151" }
+rocm-sdk-core = { index = "pytorch-rocm1151" }
+rocm-sdk-libraries-gfx1151 = { index = "pytorch-rocm1151" }
 
 [[tool.uv.index]]
-name = "pytorch-rocm"
-url = "https://repo.amd.com/rocm/whl/gfx1151/"
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
 explicit = true
 
+[[tool.uv.index]]
+name = "pytorch-cuda"
+url = "https://download.pytorch.org/whl/cu129"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-rocm1151"
+url = "https://repo.amd.com/rocm/whl/gfx1151/"
+explicit = true
 
 [build-system]
 requires = ["setuptools>=61.0"]

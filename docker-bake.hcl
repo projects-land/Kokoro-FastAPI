@@ -8,7 +8,7 @@ variable "REGISTRY" {
 }
 
 variable "OWNER" {
-    default = "kprinssu"
+    default = "remsky"
 }
 
 variable "REPO" {
@@ -40,25 +40,16 @@ target "_gpu_base" {
     dockerfile = "docker/gpu/Dockerfile"
 }
 
-# Base settings for AMD ROCm builds
-target "_rocm_base" {
+# Base settings for AMD ROCm gfx 1151 builds
+target "_rocm1151_base" {
     inherits = ["_common"]
-    dockerfile = "docker/rocm/Dockerfile"
+    dockerfile = "docker/rocm1151/Dockerfile"
 }
 
 # CPU target with multi-platform support
 target "cpu" {
     inherits = ["_cpu_base"]
-    platforms = ["linux/amd64"]
-    tags = [
-        "${REGISTRY}/${OWNER}/${REPO}-cpu:${VERSION}",
-        "${REGISTRY}/${OWNER}/${REPO}-cpu:latest"
-    ]
-}
-
-target "cpu-arm64" {
-    inherits = ["_cpu_base"]
-    platforms = ["linux/arm64"]
+    platforms = ["linux/amd64", "linux/arm64"]
     tags = [
         "${REGISTRY}/${OWNER}/${REPO}-cpu:${VERSION}",
         "${REGISTRY}/${OWNER}/${REPO}-cpu:latest"
@@ -68,16 +59,17 @@ target "cpu-arm64" {
 # GPU target with multi-platform support
 target "gpu" {
     inherits = ["_gpu_base"]
-    platforms = ["linux/amd64"]
+    platforms = ["linux/amd64", "linux/arm64"]
     tags = [
         "${REGISTRY}/${OWNER}/${REPO}-gpu:${VERSION}",
         "${REGISTRY}/${OWNER}/${REPO}-gpu:latest"
     ]
 }
 
-target "gpu-arm64" {
-    inherits = ["_gpu_base"]
-    platforms = ["linux/arm64"]
+# ROCM 1151 target with multi-platform support
+target "rocm1151" {
+    inherits = ["_rocm1151_base"]
+    platforms = ["linux/amd64", "linux/arm64"]
     tags = [
         "${REGISTRY}/${OWNER}/${REPO}-gpu:${VERSION}",
         "${REGISTRY}/${OWNER}/${REPO}-gpu:latest"
@@ -122,37 +114,13 @@ target "gpu-arm64" {
 }
 
 # AMD ROCm target with multi-platform support
-target "rocm" {
-    inherits = ["_rocm_base"]
+target "rocm1151-amd64" {
+    inherits = ["_rocm1151_base"]
     platforms = ["linux/amd64"]
     tags = [
-#        "${REGISTRY}/${OWNER}/${REPO}-rocm:${VERSION}",
-#        "${REGISTRY}/${OWNER}/${REPO}-rocm:latest"
-
-        "${REPO}-rocm:${VERSION}",
-        "${REPO}-rocm:latest"
+        "${REGISTRY}/${OWNER}/${REPO}-rocm:${VERSION}",
+        "${REGISTRY}/${OWNER}/${REPO}-rocm:latest"
     ]
-}
-
-# Build groups for parallel builds
-group "cpu" {
-    targets = ["cpu"]
-}
-
-group "cpu-arm64" {
-    targets = ["cpu-arm64"]
-}
-
-group "gpu-arm64" {
-    targets = ["gpu-arm64"]
-}
-
-group "gpu" {
-    targets = ["gpu"]
-}
-
-group "rocm" {
-    targets = ["rocm"]
 }
 
 # Development targets for faster local builds
@@ -168,14 +136,14 @@ target "gpu-dev" {
     tags = ["${REGISTRY}/${OWNER}/${REPO}-gpu:dev"]
 }
 
-target "rocm-dev" {
-    inherits = ["_rocm_base"]
+target "rocm1151-dev" {
+    inherits = ["_rocm1151_base"]
     # No multi-platform for dev builds
     tags = ["${REGISTRY}/${OWNER}/${REPO}-rocm:dev"]
 }
 
 group "dev" {
-    targets = ["cpu-dev", "gpu-dev", "rocm-dev"]
+    targets = ["cpu-dev", "gpu-dev", "rocm1151-dev"]
 }
 
 # Build groups for different use cases
@@ -187,10 +155,14 @@ group "gpu-all" {
     targets = ["gpu", "gpu-amd64", "gpu-arm64"]
 }
 
+group "rocm1151-all" {
+    targets = ["rocm1151", "rocm1151-amd64" ]
+}
+
 group "all" {
-    targets = ["cpu", "gpu"]
+    targets = ["cpu", "gpu", "rocm1151"]
 }
 
 group "individual-platforms" {
-    targets = ["cpu-amd64", "cpu-arm64", "gpu-amd64", "gpu-arm64"]
+    targets = ["cpu-amd64", "cpu-arm64", "gpu-amd64", "gpu-arm64", "rocm1151-amd64" ]
 }
