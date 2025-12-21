@@ -4,7 +4,6 @@ FROM --platform=$BUILDPLATFORM python:3.12-slim
 RUN apt-get update -y &&  \
     apt-get install -y --no-install-recommends espeak-ng espeak-ng-data git libsndfile1 curl ffmpeg g++ cmake \
     make wget gnupg2 ca-certificates libnuma1 libstdc++6 build-essential pigz &&  \
-    # wget nano zstd \
     apt-get clean && rm -rf /var/lib/apt/lists/* && \
     mkdir -p /usr/share/espeak-ng-data && \
     ln -s /usr/lib/*/espeak-ng-data/* /usr/share/espeak-ng-data/ && \
@@ -53,8 +52,6 @@ ENV PATH="/app/.venv/bin:$PATH" \
     PHONEMIZER_ESPEAK_DATA=/usr/share/espeak-ng-data \
     ESPEAK_DATA_PATH=/usr/share/espeak-ng-data \
     DEVICE="rocm1151"
-    
-#USER root
 
 ENV DOWNLOAD_MODEL=true
 # Download model if enabled

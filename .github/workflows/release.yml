@@ -3,7 +3,7 @@ name: Create Release and Publish Docker Images
 on:
   push:
     branches:
-      - rocm-release
+      - release
     paths-ignore:
       - '**.md'
       - 'docs/**'
@@ -46,7 +46,7 @@ jobs:
 
   build-images:
     needs: prepare-release
-    runs-on: ubuntu-latest
+    # runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
       packages: write
@@ -60,21 +60,24 @@ jobs:
     strategy:
       matrix:
         include:
-          - build_target: "cpu"
+          # - build_target: "cpu"
+          #   platform: "linux/amd64"
+          #   runs_on: "ubuntu-latest"
+          # - build_target: "gpu" 
+          #   platform: "linux/amd64"
+          #   runs_on: "ubuntu-latest"
+          # - build_target: "rocm1151" 
+          #   platform: "linux/amd64"
+          #   runs_on: "ubuntu-latest"
+          # - build_target: "cpu"
+          #   platform: "linux/arm64"
+          #   runs_on: "ubuntu-24.04-arm"
+          # - build_target: "gpu"
+          #   platform: "linux/arm64" 
+          #   runs_on: "ubuntu-24.04-arm"
+          - build_target: "rocm1151"
             platform: "linux/amd64"
             runs_on: "ubuntu-latest"
-          - build_target: "gpu" 
-            platform: "linux/amd64"
-            runs_on: "ubuntu-latest"
-          - build_target: "rocm1151" 
-            platform: "linux/amd64"
-            runs_on: "ubuntu-latest"
-          - build_target: "cpu"
-            platform: "linux/arm64"
-            runs_on: "ubuntu-24.04-arm"
-          - build_target: "gpu"
-            platform: "linux/arm64" 
-            runs_on: "ubuntu-24.04-arm"
     runs-on: ${{ matrix.runs_on }}
     steps:
       - name: Checkout repository
