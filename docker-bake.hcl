@@ -118,7 +118,7 @@ target "rocm1151-amd64" {
     inherits = ["_rocm1151_base"]
     platforms = ["linux/amd64"]
     tags = [
-        "${REGISTRY}/${OWNER}/${REPO}-rocm1151:${VERSION}",
+        "${REGISTRY}/${OWNER}/${REPO}-rocm1151:${VERSION}-amd64",
         "${REGISTRY}/${OWNER}/${REPO}-rocm1151:latest"
     ]
 }
