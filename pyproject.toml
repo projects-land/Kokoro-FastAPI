@@ -63,9 +63,9 @@ test = [
 
 [tool.uv]
 conflicts = [[{ extra = "cpu" }, { extra = "gpu" }, { extra = "rocm1151" }]]
-required-environments = [
-    "sys_platform == 'linux' and platform_machine == 'aarch64'"
-]
+#required-environments = [
+#    "sys_platform == 'linux' and platform_machine == 'aarch64'"
+#]
 override-dependencies = [
     "triton>=3.5.1 ; platform_machine == 'aarch64'"
 ]

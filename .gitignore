@@ -48,6 +48,8 @@ EXTERNAL_UV_DOCUMENTATION*
 app
 api/temp_files/
 
+kokoro-tts/
+
 # Docker
 Dockerfile*
 docker-compose*

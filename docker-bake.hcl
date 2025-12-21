@@ -69,10 +69,10 @@ target "gpu" {
 # ROCM 1151 target with multi-platform support
 target "rocm1151" {
     inherits = ["_rocm1151_base"]
-    platforms = ["linux/amd64", "linux/arm64"]
+    platforms = ["linux/amd64" ]
     tags = [
-        "${REGISTRY}/${OWNER}/${REPO}-gpu:${VERSION}",
-        "${REGISTRY}/${OWNER}/${REPO}-gpu:latest"
+        "${REGISTRY}/${OWNER}/${REPO}-rocm1151:${VERSION}",
+        "${REGISTRY}/${OWNER}/${REPO}-rocm1151:latest"
     ]
 }
 
@@ -118,8 +118,8 @@ target "rocm1151-amd64" {
     inherits = ["_rocm1151_base"]
     platforms = ["linux/amd64"]
     tags = [
-        "${REGISTRY}/${OWNER}/${REPO}-rocm:${VERSION}",
-        "${REGISTRY}/${OWNER}/${REPO}-rocm:latest"
+        "${REGISTRY}/${OWNER}/${REPO}-rocm1151:${VERSION}",
+        "${REGISTRY}/${OWNER}/${REPO}-rocm1151:latest"
     ]
 }
 
@@ -139,7 +139,7 @@ target "gpu-dev" {
 target "rocm1151-dev" {
     inherits = ["_rocm1151_base"]
     # No multi-platform for dev builds
-    tags = ["${REGISTRY}/${OWNER}/${REPO}-rocm:dev"]
+    tags = ["${REGISTRY}/${OWNER}/${REPO}-rocm1151:dev"]
 }
 
 group "dev" {
