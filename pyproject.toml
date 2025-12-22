@@ -63,9 +63,9 @@ test = [
 
 [tool.uv]
 conflicts = [[{ extra = "cpu" }, { extra = "gpu" }, { extra = "rocm1151" }]]
-#required-environments = [
-#    "sys_platform == 'linux' and platform_machine == 'aarch64'"
-#]
+required-environments = [
+    "sys_platform == 'linux'"
+]
 override-dependencies = [
     "triton>=3.5.1 ; platform_machine == 'aarch64'"
 ]
@@ -76,7 +76,6 @@ torch = [
     { index = "pytorch-cuda", extra = "gpu" },
     { index = "pytorch-rocm1151", extra = "rocm1151" }
 ]
-#torchaudio = { index = "pytorch-rocm", marker = "sys_platform == 'linux'" }
 pytorch-triton-rocm = { index = "pytorch-rocm1151" }
 rocm = { index = "pytorch-rocm1151" }
 rocm-sdk-core = { index = "pytorch-rocm1151" }

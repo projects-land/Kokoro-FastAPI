@@ -5,7 +5,7 @@ RUN apt-get update -y &&  \
     apt-get install -y --no-install-recommends espeak-ng espeak-ng-data git libsndfile1 curl ffmpeg g++ cmake \
     make wget gnupg2 ca-certificates libnuma1 libstdc++6 build-essential pigz &&  \
     apt-get clean && rm -rf /var/lib/apt/lists/* && \
-    mkdir -p /usr/share/espeak-ng-data && \
+    mkdir -p /usr/share/espeak-ng-data &&  \
     ln -s /usr/lib/*/espeak-ng-data/* /usr/share/espeak-ng-data/ && \
     curl -LsSf https://astral.sh/uv/install.sh | sh && \
     mv /root/.local/bin/uv /usr/local/bin/ && \
@@ -13,10 +13,6 @@ RUN apt-get update -y &&  \
     useradd -m -u 1001 appuser && \
     mkdir -p /app/api/src/models/v1_0 && \
     chown -R appuser:appuser /app
-
-# WORKDIR /rocm
-
-#RUN apt-get install -y gcc make automake autoconf
 
 USER appuser
 WORKDIR /app
@@ -41,6 +37,7 @@ COPY --chown=appuser:appuser api ./api
 COPY --chown=appuser:appuser web ./web
 COPY --chown=appuser:appuser docker/scripts/ ./
 RUN chmod +x ./entrypoint.sh
+
 
 # Set all environment variables in one go
 ENV PATH="/app/.venv/bin:$PATH" \
