@@ -46,8 +46,9 @@ dependencies = [
 gpu = ["torch==2.8.0+cu129"]
 cpu = ["torch==2.8.0"]
 rocm = [
-    "torch==2.8.0+rocm6.4",
-    "pytorch-triton-rocm>=3.2.0",
+    "torch>=2.11.0.dev20260101",
+    "pytorch-triton-rocm>=3.5.0",
+    "triton-rocm"
 ]
 test = [
     "pytest==8.3.5",
@@ -79,6 +80,9 @@ torch = [
 pytorch-triton-rocm = [
     { index = "pytorch-rocm", extra = "rocm" },
 ]
+triton-rocm = [
+    { index = "pytorch-rocm", extra = "rocm" },
+]
 
 [[tool.uv.index]]
 name = "pytorch-cpu"
@@ -92,7 +96,7 @@ explicit = true
 
 [[tool.uv.index]]
 name = "pytorch-rocm"
-url = "https://download.pytorch.org/whl/rocm6.4"
+url = "https://download.pytorch.org/whl/nightly/rocm7.2"
 explicit = true
 
 [build-system]
