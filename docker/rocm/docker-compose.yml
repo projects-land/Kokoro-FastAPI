@@ -1,7 +1,8 @@
 services:
   kokoro-tts:
       build:
-        context: ../..
+        # context: ../..
+        context: Kokoro-FastAPI
         dockerfile: docker/rocm/Dockerfile
       devices:
         - /dev/dri
@@ -33,5 +34,12 @@ services:
         # 2. Generate various recordings using sample data (e.g. first couple paragraphs of Dracula); this will be slow
         # 3. Comment out/remove the previously set environment variables
         # 4. Add the following environment variables to enable caching of model shapes:
-        #       - MIOPEN_FIND_MODE=2
+        - MIOPEN_FIND_MODE=2
         # 5. Restart the container and run Kokoro again, it should be much faster
+      labels:
+      - homepage.group=AI
+      - homepage.name=Kokoro TTS
+      - homepage.icon=sh-kokoro-tts.webp
+      - homepage.href=http://${HOSTNAME2}:8880/web
+      - homepage.description=Kokoro TTS is an AI-powered text-to-speech system that provides high-quality voice synthesis.
+      - homepage.weight=5
